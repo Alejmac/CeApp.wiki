@@ -10,34 +10,15 @@ Multiplataforma: Kivy permite desarrollar aplicaciones que pueden ejecutarse en 
 Interfaz de usuario rica: Kivy proporciona una amplia gama de widgets y controles para crear interfaces de usuario atractivas y funcionales.
 Soporte multitáctil: Kivy está diseñado para soportar gestos multitáctiles, lo que lo hace ideal para aplicaciones móviles y de pantalla táctil.
 Gráficos acelerados por hardware: Kivy utiliza OpenGL ES 2 para renderizar gráficos, lo que permite un rendimiento rápido y fluido.
+ 
+ 
+# *Plyer
 
+Plyer es una biblioteca de Python que proporciona una interfaz multiplataforma para acceder a las funcionalidades nativas del dispositivo, como notificaciones, sensores, almacenamiento, cámara, GPS, etc. Plyer está diseñado para ser utilizado con Kivy, pero también puede ser utilizado con otros frameworks de Python.
 
-## Ejemplo con Kivy
-Si estás usando Kivy para desarrollar tu aplicación, puedes usar la siguiente aproximación para guardar el archivo JSON en el almacenamiento interno de la aplicación:
-
-
-**import json**
-**import os**
-**from kivy.utils import platform**
-
-**# Verificar si estamos en un dispositivo Android**
-**if platform == 'android':**
-    **from android.storage import app_storage_path**
-    **data_folder = app_storage_path()**
-**else:**
-    **data_folder = os.path.join(os.getcwd(), 'Data')**
-
-**# Crear la carpeta si no existe**
-**os.makedirs(data_folder, exist_ok=True)**
-
-**# Definir la ruta del archivo JSON**
-**json_file_path = os.path.join(data_folder, 'horario.json')**
-
-**# Guardar el archivo JSON**
-**horario_json = json.dumps(horario_final, ensure_ascii=False, indent=2)**
-**with open(json_file_path, 'w', encoding='utf-8') as json_file:**
-    **json_file.write(horario_json)**
-
-**print(f"Archivo JSON guardado en: {json_file_path}")**
+## Características principales de Plyer:
+* Multiplataforma: Plyer soporta múltiples plataformas, incluyendo Android, iOS, Windows, macOS y Linux.
+* Interfaz unificada: Plyer proporciona una API unificada para acceder a las funcionalidades nativas del dispositivo, lo que facilita el desarrollo de aplicaciones multiplataforma.
+* Fácil de usar: Plyer está diseñado para ser fácil de usar y se integra bien con Kivy y otros frameworks de Python.
 
 
